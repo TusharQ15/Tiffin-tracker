@@ -1,10 +1,6 @@
-import sys
-import os
+from app import create_app
 
-# The directory containing your application
-path = os.path.dirname(os.path.abspath(__file__))
-if path not in sys.path:
-    sys.path.append(path)
+application = create_app()
 
-# Import the Flask app instance
-from app import app as application  # noqa
+if __name__ == '__main__':
+    application.run(debug=True, port=5000)
